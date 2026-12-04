@@ -1,6 +1,6 @@
 """Giao diện dòng lệnh (CLI) cho ứng dụng máy tính đơn giản."""
 
-from app.calculator import OPERATIONS, calculate
+from app.calculator import OPERATIONS, calculate, format_equation
 
 
 def read_number(prompt: str) -> float:
@@ -14,26 +14,30 @@ def read_number(prompt: str) -> float:
 
 
 def read_operator() -> str:
-    """Yêu cầu người dùng chọn phép tính (+, -, *, /) hoặc 'q' để thoát."""
-    valid_choices = list(OPERATIONS.keys()) + ["q"]
+    """Yêu cầu người dùng chọn phép tính (+, -, *, /), 'h' xem lịch sử hoặc 'q' thoát."""
+    valid_choices = list(OPERATIONS.keys()) + ["h", "q"]
     while True:
-        op = input("Chọn phép tính (+, -, *, /) hoặc 'q' để thoát: ").strip().lower()
+        op = input("Chọn phép tính (+, -, *, /), 'h' (lịch sử) hoặc 'q' (thoát): ").strip().lower()
         if op in valid_choices:
             return op
-        print("Lựa chọn không hợp lệ. Vui lòng nhập +, -, *, / hoặc q.")
+        print("Lựa chọn không hợp lệ. Vui lòng nhập +, -, *, /, h hoặc q.")
 
 
-def format_number(value: float) -> str:
-    """Hiển thị số nguyên gọn gàng nếu phần thập phân bằng 0 (ví dụ 8.0 -> 8)."""
-    if value.is_integer():
-        return str(int(value))
-    return str(value)
+def show_history(history: list[str]) -> None:
+    """In danh sách các phép tính đã thực hiện trong phiên làm việc."""
+    if not history:
+        print("Chưa có phép tính nào trong lịch sử.")
+        return
+    print("--- Lịch sử phép tính ---")
+    for index, entry in enumerate(history, start=1):
+        print(f"{index}. {entry}")
 
 
 def main() -> None:
     """Vòng lặp chính của chương trình máy tính."""
     print("=== ỨNG DỤNG MÁY TÍNH PYTHON ===")
     print("Hỗ trợ 4 phép tính: Cộng (+), Trừ (-), Nhân (*), Chia (/)")
+    history: list[str] = []
 
     while True:
         print()
@@ -41,15 +45,18 @@ def main() -> None:
         if operator == "q":
             print("Đã thoát chương trình. Tạm biệt!")
             break
+        if operator == "h":
+            show_history(history)
+            continue
 
         a = read_number("Nhập số thứ nhất: ")
         b = read_number("Nhập số thứ hai: ")
 
         try:
             result = calculate(operator, a, b)
-            print(
-                f"Kết quả: {format_number(a)} {operator} {format_number(b)} = {format_number(result)}"
-            )
+            equation = format_equation(operator, a, b, result)
+            history.append(equation)
+            print(f"Kết quả: {equation}")
         except ValueError as err:
             print(f"Lỗi: {err}")
 

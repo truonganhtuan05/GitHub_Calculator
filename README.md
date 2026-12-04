@@ -44,3 +44,11 @@ Tại thư mục gốc `GitHub_Calculator`:
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+## Lịch sử phát triển
+
+- Phiên bản 1.0: Khởi tạo chương trình máy tính Python.
+- Hỗ trợ các phép tính cộng, trừ, nhân và chia.
+- Kiểm tra lỗi khi chia cho 0.
+- Sử dụng Git và GitHub để quản lý mã nguồn.
+- Sử dụng GitHub Actions để tự động kiểm thử chương trình.

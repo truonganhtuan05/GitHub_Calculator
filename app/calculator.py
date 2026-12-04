@@ -37,3 +37,15 @@ def calculate(operator: str, a: float, b: float) -> float:
     if operator not in OPERATIONS:
         raise ValueError(f"Phép tính không hợp lệ: '{operator}'. Chỉ hỗ trợ +, -, *, /.")
     return OPERATIONS[operator](a, b)
+
+
+def format_number(value: float) -> str:
+    """Hiển thị số nguyên gọn gàng nếu phần thập phân bằng 0 (ví dụ 8.0 -> 8)."""
+    if float(value).is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def format_equation(operator: str, a: float, b: float, result: float) -> str:
+    """Định dạng phép tính thành chuỗi dễ đọc (ví dụ: '10 + 5 = 15')."""
+    return f"{format_number(a)} {operator} {format_number(b)} = {format_number(result)}"
