@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test & IDE caches
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Thư mục chứa file mẫu Word/PowerPoint (giữ cục bộ, không đẩy lên GitHub)
+mau/
