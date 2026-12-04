@@ -2,7 +2,15 @@
 
 import unittest
 
-from app.calculator import add, calculate, divide, multiply, subtract
+from app.calculator import (
+    add,
+    calculate,
+    divide,
+    format_equation,
+    format_number,
+    multiply,
+    subtract,
+)
 
 
 class TestCalculator(unittest.TestCase):
@@ -41,6 +49,14 @@ class TestCalculator(unittest.TestCase):
     def test_calculate_invalid_operator(self) -> None:
         with self.assertRaises(ValueError):
             calculate("%", 5, 2)
+
+    def test_format_number(self) -> None:
+        self.assertEqual(format_number(8.0), "8")
+        self.assertEqual(format_number(3.5), "3.5")
+
+    def test_format_equation(self) -> None:
+        self.assertEqual(format_equation("+", 10.0, 5.0, 15.0), "10 + 5 = 15")
+        self.assertEqual(format_equation("/", 7.0, 2.0, 3.5), "7 / 2 = 3.5")
 
 
 if __name__ == "__main__":
